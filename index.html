@@ -305,7 +305,7 @@ function toast(m){var t=$('#toast');t.textContent=m;t.className='toast on';clear
 function byId(id){for(var i=0;i<DATA.items.length;i++)if(DATA.items[i].id===id)return DATA.items[i]}
 var CH=window.CH||(window.CH={});
 function loadJS(src,ok,fail){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){if(fail)fail()};document.head.appendChild(s)}
-function loadCat(k,ok,fail){if(CH[k]){ok();return}loadJS('d/'+k+'.js',ok,fail)}
+function loadCat(k,ok,fail){if(CH[k]){ok();return}loadJS(k+'.js',ok,fail)}
 function fullOf(x){var l=CH[x.k]||[];for(var i=0;i<l.length;i++)if(l[i].id===x.id){var o={};for(var a in x)o[a]=x[a];for(var b in l[i])o[b]=l[i][b];return o}return null}
 function catOf(k){for(var i=0;i<DATA.cats.length;i++)if(DATA.cats[i].key===k)return DATA.cats[i]}
 function inCat(k){return DATA.items.filter(function(x){return x.k===k})}
@@ -360,7 +360,7 @@ function viewHome(){
 function doSearch(q){
   q=q.trim().toLowerCase();var res=$('#res'),cats=$('#cats');
   if(q.length<2){res.innerHTML='';cats.style.display='';return}
-  if(!window.SX&&!doSearch._ld){doSearch._ld=1;loadJS('d/search.js',function(){doSearch._ld=0;var i=$('#q');if(i)doSearch(i.value)},function(){doSearch._ld=0;window.SX={}})}
+  if(!window.SX&&!doSearch._ld){doSearch._ld=1;loadJS('search.js',function(){doSearch._ld=0;var i=$('#q');if(i)doSearch(i.value)},function(){doSearch._ld=0;window.SX={}})}
   var X=window.SX||{};
   var out=DATA.items.filter(function(x){return (x.j+' '+x.acara+' '+x.inti+' '+(X[x.id]||'')).toLowerCase().indexOf(q)>-1});
   cats.style.display='none';
@@ -391,7 +391,7 @@ function viewNaskah(id){
   if(!x){
     cur=null;topbar('n',(catOf(x0.k)||{}).nm||'Naskah');
     $('#app').innerHTML='<h2 class="rd-t">'+esc(x0.j)+'</h2><div class="empty" id="ld">Memuat naskah…</div>';
-    loadCat(x0.k,function(){if(location.hash==='#n/'+id)viewNaskah(id)},function(){var l=$('#ld');if(l)l.innerHTML='Naskah ini belum tersimpan di perangkat dan koneksi sedang tidak ada.<br>Buka lagi saat online, setelah itu bisa dibaca tanpa internet.'});
+    loadCat(x0.k,function(){if(location.hash==='#n/'+id)viewNaskah(id)},function(){var l=$('#ld');if(!l)return;var msg=navigator.onLine?'Gagal memuat naskah ini. Jaringan mungkin sedang tidak stabil.':'Naskah ini belum tersimpan di perangkat dan Anda sedang offline.<br>Buka sekali saat online, setelah itu bisa dibaca tanpa internet.';l.innerHTML=msg+'<br><br><button onclick="viewNaskah(\''+id+'\')" style="margin-top:6px;padding:10px 20px;border:none;border-radius:999px;background:#0E3B2C;color:#F4EFDC;font:inherit;font-weight:600;cursor:pointer">Coba lagi</button>'});
     return}
   cur=x;var c=catOf(x.k);
   topbar('n',c?c.nm:'Naskah');
