@@ -1,4 +1,4 @@
-const C='mimbar-kultum-0f6c26fe';
+const C='mimbar-kultum-9c0e79c5';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./brand-mark.png'];
 const DATAF=["lahir.js", "empat.js", "tujuh.js", "khitan.js", "nikah.js", "rumah-usaha.js", "sekolah.js", "duka.js", "safar.js", "desa.js", "kultum.js", "hari-besar.js", "ramadhan.js", "search.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.concat(DATAF).map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
